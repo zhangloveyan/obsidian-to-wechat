@@ -1,307 +1,331 @@
-/* ===== 主题编辑器 ===== */
-
-/* 整体布局 */
-.otw-theme-editor {
-    display: flex;
-    flex-direction: column;
-}
-
 .modal.otw-theme-editor-modal {
-    max-width: 90vw !important;
-    width: 90vw !important;
-    height: 85vh !important;
-    padding: 0 !important;
+    width: min(1480px, 96vw);
+    max-width: 96vw;
+    height: min(900px, 90vh);
+    max-height: 90vh;
+    padding: 0;
     overflow: hidden;
+    border-radius: 8px;
 }
 
-/* 主布局：左侧 + 右侧 */
-.otw-theme-editor-layout {
-    display: flex;
-    height: 85vh;
-    overflow: hidden;
+.modal.otw-theme-editor-modal > .modal-close-button {
+    display: none;
 }
 
-/* 左侧面板 */
-.otw-theme-editor-sidebar {
-    width: 200px;
-    min-width: 200px;
+.otw-theme-editor-modal .modal-content.otw-theme-editor {
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: var(--text-normal);
     background: var(--background-primary);
-    border-right: 1px solid var(--background-modifier-border);
-    padding: 16px;
+    font-size: 13px;
+}
+
+.otw-theme-editor-modal .otw-theme-editor-layout {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.otw-theme-editor-modal .otw-theme-editor-sidebar {
+    flex: 0 0 168px;
+    min-width: 0;
+    padding: 12px 10px;
     display: flex;
     flex-direction: column;
+    gap: 10px;
+    background: var(--background-secondary);
+    border-right: 1px solid var(--background-modifier-border);
 }
 
-.otw-theme-editor-add-btn {
-    width: 100%;
-    padding: 8px;
-    border: 1px dashed var(--background-modifier-border);
-    border-radius: 6px;
-    background: transparent;
+.otw-theme-editor-modal .otw-theme-editor-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 30px;
+    padding-left: 8px;
+}
+
+.otw-theme-editor-modal .setting-item.setting-item-heading {
+    padding: 0;
+    margin: 0;
+    border: 0;
     color: var(--text-muted);
-    cursor: pointer;
-    font-size: 13px;
-    margin-bottom: 12px;
-    transition: all 0.2s;
+    font-size: 12px;
+    font-weight: 500;
 }
 
-.otw-theme-editor-add-btn:hover {
-    border-color: var(--interactive-accent);
-    color: var(--interactive-accent);
-}
+.otw-theme-editor-modal .setting-item-heading .setting-item-info { margin: 0; }
+.otw-theme-editor-modal .setting-item-heading .setting-item-name { font-size: inherit; font-weight: inherit; }
 
-.otw-theme-editor-list {
+.otw-theme-editor-modal .otw-theme-editor-list {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
 }
 
-.otw-theme-editor-item {
+.otw-theme-editor-modal button.otw-theme-editor-item {
+    display: block;
+    flex: 0 0 34px;
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    margin: 0;
+    padding: 0 12px;
     border: 0;
+    border-radius: 4px;
     box-shadow: none;
+    background: transparent;
+    color: var(--text-normal);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 34px;
     text-align: left;
     white-space: nowrap;
-    min-height: 34px;
-    padding: 8px 12px;
-    border-radius: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
-    font-size: 13px;
-    color: var(--text-normal);
-    background: transparent;
-    transition: all 0.15s;
 }
 
-.otw-theme-editor-item:hover {
+.otw-theme-editor-modal button.otw-theme-editor-item:hover { background: var(--background-modifier-hover); }
+.otw-theme-editor-modal button.otw-theme-editor-item.active {
     background: var(--background-modifier-hover);
-}
-
-.otw-theme-editor-item.active {
-    background: var(--interactive-accent);
-    color: var(--text-on-accent);
-}
-
-/* 右侧主区域 */
-.otw-theme-editor-main {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.otw-theme-editor-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--background-modifier-border);
-    background: var(--background-primary);
-}
-
-.otw-theme-editor-name-input {
-    flex: 1;
-    min-width: 0;
-    padding: 6px 10px;
-    border: 1px solid var(--background-modifier-border);
-    border-radius: 6px;
-    background: var(--background-secondary);
-    color: var(--text-normal);
-    font-size: 14px;
-}
-
-.otw-theme-editor-name-input:focus {
-    outline: none;
-    border-color: var(--interactive-accent);
-}
-
-.otw-theme-editor-header-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.otw-theme-editor-delete-btn,
-.otw-theme-editor-close-btn {
-    padding: 6px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-    border: 1px solid var(--background-modifier-border);
-    background: var(--background-primary);
-    color: var(--text-normal);
-    transition: all 0.2s;
-}
-
-.otw-theme-editor-delete-btn:hover {
-    border-color: var(--text-error);
-    color: var(--text-error);
-}
-
-.otw-theme-editor-close-btn:hover {
-    background: var(--interactive-accent);
-    color: var(--text-on-accent);
-    border-color: var(--interactive-accent);
-}
-
-/* 下半区 */
-.otw-theme-editor-bottom {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* Tab 栏 */
-.otw-theme-editor-tabs {
-    display: flex;
-    border-bottom: 1px solid var(--background-modifier-border);
-    background: var(--background-secondary);
-    padding: 0 8px;
-    overflow-x: auto;
-    flex-shrink: 0;
-}
-
-.otw-theme-editor-tab {
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    background: transparent;
-    height: 40px;
-    flex: none;
-    padding: 10px 16px;
-    font-size: 13px;
-    color: var(--text-muted);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    white-space: nowrap;
-    transition: all 0.15s;
-}
-
-.otw-theme-editor-tab:hover {
-    color: var(--text-normal);
-}
-
-.otw-theme-editor-tab.active {
     color: var(--interactive-accent);
-    border-bottom-color: var(--interactive-accent);
+    font-weight: 600;
+    box-shadow: inset 2px 0 var(--interactive-accent);
 }
 
-/* 编辑+预览分栏 */
-.otw-theme-editor-split {
+.otw-theme-editor-modal .otw-theme-editor-main,
+.otw-theme-editor-modal .otw-theme-editor-bottom {
     flex: 1;
+    min-width: 0;
+    min-height: 0;
     display: flex;
+    flex-direction: column;
     overflow: hidden;
 }
 
-/* 编辑区 */
-.otw-theme-editor-editor {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    min-width: 0;
-}
-
-.otw-theme-editor-tab-content {
-    max-width: 500px;
-}
-
-/* 表单字段 */
-.otw-theme-editor-field {
-    margin-bottom: 12px;
-}
-
-.otw-theme-editor-field label {
-    display: block;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-}
-
-.otw-theme-editor-input {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--background-modifier-border);
-    border-radius: 6px;
-    background: var(--background-primary);
-    color: var(--text-normal);
-    font-size: 13px;
-    font-family: "Fira Code", "JetBrains Mono", Consolas, Monaco, monospace;
-}
-
-.otw-theme-editor-input:focus {
-    outline: none;
-    border-color: var(--interactive-accent);
-}
-
-.otw-theme-editor-textarea {
-    width: 100%;
-    min-height: 80px;
-    padding: 8px 10px;
-    border: 1px solid var(--background-modifier-border);
-    border-radius: 6px;
-    background: var(--background-primary);
-    color: var(--text-normal);
-    font-size: 12px;
-    font-family: "Fira Code", "JetBrains Mono", Consolas, Monaco, monospace;
-    resize: vertical;
-    line-height: 1.6;
-}
-
-.otw-theme-editor-textarea:focus {
-    outline: none;
-    border-color: var(--interactive-accent);
-}
-
-/* 颜色选择器 */
-.otw-theme-editor-color-wrap {
+.otw-theme-editor-modal .otw-theme-editor-header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 12px;
+    min-height: 58px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.otw-theme-editor-color {
-    flex: 0 0 32px;
-    width: 32px;
+.otw-theme-editor-modal .otw-theme-editor-identity {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+}
+
+.otw-theme-editor-modal input.otw-theme-editor-name-input {
+    width: 220px;
+    max-width: 100%;
+    min-width: 0;
     height: 32px;
-    padding: 0;
+    padding: 4px 8px;
     border: 1px solid var(--background-modifier-border);
-    border-radius: 6px;
+    border-radius: 4px;
+    background: var(--background-primary);
+    box-shadow: none;
+    color: var(--text-normal);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.otw-theme-editor-modal input.otw-theme-editor-name-input[readonly] {
+    width: auto;
+    max-width: 180px;
+    border-color: transparent;
+    background: transparent;
+    padding-left: 0;
+}
+
+.otw-theme-editor-modal .otw-theme-editor-kind { flex: 0 0 auto; color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+.otw-theme-editor-modal .otw-theme-editor-header-actions { display: flex; align-items: center; flex: 0 0 auto; gap: 6px; }
+
+.otw-theme-editor-modal button.otw-theme-editor-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    padding: 6px;
+    margin: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-muted);
     cursor: pointer;
 }
 
-/* 预览区 */
-.otw-theme-editor-preview-area {
-    flex: 1;
-    border-left: 1px solid var(--background-modifier-border);
-    background: var(--background-secondary);
-    padding: 16px;
-    overflow-y: auto;
-    min-width: 0;
+.otw-theme-editor-modal button.otw-theme-editor-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    box-shadow: none;
+    color: var(--text-normal);
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
 }
 
-.otw-theme-editor-preview-content {
-    background: #fcfcfc;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+.otw-theme-editor-modal .otw-theme-editor-button-icon { display: flex; }
+.otw-theme-editor-modal .otw-theme-editor-icon-btn svg,
+.otw-theme-editor-modal .otw-theme-editor-button-icon svg { width: 16px; height: 16px; }
+.otw-theme-editor-modal button.otw-theme-editor-icon-btn:hover,
+.otw-theme-editor-modal button.otw-theme-editor-copy-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.otw-theme-editor-modal button.otw-theme-editor-delete-btn:not(:disabled):hover { color: var(--text-error); }
+.otw-theme-editor-modal button:disabled,
+.otw-theme-editor-modal input:disabled { opacity: .5; cursor: default; }
+.otw-theme-editor-modal button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+
+.otw-theme-editor-modal .otw-theme-editor-tabs {
+    display: flex;
+    flex: 0 0 38px;
+    min-height: 38px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    overflow-x: auto;
+}
+
+.otw-theme-editor-modal button.otw-theme-editor-tab {
+    flex: 0 0 auto;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    margin: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.otw-theme-editor-modal button.otw-theme-editor-tab:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.otw-theme-editor-modal button.otw-theme-editor-tab.active { color: var(--interactive-accent); border-bottom-color: var(--interactive-accent); }
+
+.otw-theme-editor-modal .otw-theme-editor-split {
+    display: grid;
+    grid-template-columns: minmax(280px, 36%) minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.otw-theme-editor-modal .otw-theme-editor-editor { min-width: 0; min-height: 0; padding: 20px; overflow-y: auto; }
+.otw-theme-editor-modal .otw-theme-editor-field { margin-bottom: 22px; }
+.otw-theme-editor-modal .otw-theme-editor-field-title { margin-bottom: 14px; color: var(--text-normal); font-size: 13px; font-weight: 600; }
+.otw-theme-editor-modal .otw-theme-editor-color-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+.otw-theme-editor-modal .otw-theme-editor-control { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; color: var(--text-muted); font-size: 12px; }
+
+.otw-theme-editor-modal input.otw-theme-editor-input,
+.otw-theme-editor-modal .otw-theme-editor-color-value {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    box-shadow: none;
+    color: var(--text-normal);
+    font-size: 12px;
+}
+
+.otw-theme-editor-modal .otw-theme-editor-color-value { display: flex; align-items: center; gap: 7px; padding: 4px 7px; }
+.otw-theme-editor-modal input.otw-theme-editor-color { flex: 0 0 20px; width: 20px; min-width: 20px; height: 22px; margin: 0; padding: 0; border: 0; border-radius: 3px; background: transparent; box-shadow: none; cursor: pointer; }
+.otw-theme-editor-modal input.otw-theme-editor-color::-webkit-color-swatch-wrapper { padding: 2px 0; }
+.otw-theme-editor-modal input.otw-theme-editor-color::-webkit-color-swatch { border: 0; border-radius: 3px; }
+.otw-theme-editor-modal .otw-theme-editor-color-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.otw-theme-editor-modal .otw-theme-editor-css-label { margin-bottom: 6px; color: var(--text-muted); font-size: 11px; }
+
+.otw-theme-editor-modal textarea.otw-theme-editor-textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 144px;
+    min-height: 100px;
+    max-height: 420px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    box-shadow: none;
+    color: var(--text-normal);
+    font: 12px/1.7 var(--font-monospace, Consolas, Monaco, monospace);
+    resize: vertical;
+    tab-size: 2;
+}
+
+.otw-theme-editor-modal textarea.otw-theme-editor-textarea[readonly] { color: var(--text-muted); background: var(--background-secondary); }
+.otw-theme-editor-modal input:focus-visible,
+.otw-theme-editor-modal textarea:focus-visible { outline: none; border-color: var(--interactive-accent); box-shadow: 0 0 0 1px var(--interactive-accent); }
+
+.otw-theme-editor-modal .otw-theme-editor-preview-area {
+    min-width: 0;
+    min-height: 0;
+    padding: 18px 20px 24px;
+    overflow-y: auto;
+    background: var(--background-secondary);
+    border-left: 1px solid var(--background-modifier-border);
+}
+
+.otw-theme-editor-modal .otw-theme-editor-preview-area > .setting-item { margin-bottom: 14px; }
+.otw-theme-editor-modal .otw-theme-editor-preview-content { max-width: 640px; margin: 0 auto; padding: 22px; background: #fcfcfc; border: 1px solid var(--background-modifier-border); border-radius: 2px; box-shadow: none; }
+
+@media (max-width: 960px) {
+    .otw-theme-editor-modal .otw-theme-editor-sidebar { flex-basis: 144px; }
+    .otw-theme-editor-modal .otw-theme-editor-split { grid-template-columns: minmax(250px, 40%) minmax(0, 1fr); }
+    .otw-theme-editor-modal .otw-theme-editor-editor { padding: 16px; }
+    .otw-theme-editor-modal .otw-theme-editor-preview-area { padding: 16px 12px; }
+    .otw-theme-editor-modal .otw-theme-editor-preview-content { padding: 16px; }
 }
 
 @media (max-width: 760px) {
-    .otw-theme-editor-layout { flex-direction: column; }
-    .otw-theme-editor-sidebar {
-        width: 100%; min-width: 0; padding: 10px;
-        border-right: 0; border-bottom: 1px solid var(--background-modifier-border);
-    }
-    .otw-theme-editor-sidebar .setting-item-heading { display: none; }
-    .otw-theme-editor-add-btn { margin-bottom: 6px; }
-    .otw-theme-editor-list { flex-direction: row; overflow-x: auto; flex: none; }
-    .otw-theme-editor-item { flex: none; }
-    .otw-theme-editor-header { flex-wrap: wrap; padding: 10px; gap: 8px; }
-    .otw-theme-editor-name-input { flex-basis: 100%; }
-    .otw-theme-editor-header-actions { width: 100%; justify-content: flex-end; }
-    .otw-theme-editor-split { flex-direction: column; }
-    .otw-theme-editor-editor, .otw-theme-editor-preview-area { min-height: 0; padding: 10px; }
-    .otw-theme-editor-preview-area { border-left: 0; border-top: 1px solid var(--background-modifier-border); }
-    .otw-theme-editor-preview-content { padding: 12px; }
+    .modal.otw-theme-editor-modal { width: 96vw; height: 94vh; max-height: 94vh; }
+    .otw-theme-editor-modal .otw-theme-editor-layout { flex-direction: column; }
+    .otw-theme-editor-modal .otw-theme-editor-sidebar { flex: 0 0 auto; padding: 6px 10px 8px; gap: 4px; border-right: 0; border-bottom: 1px solid var(--background-modifier-border); }
+    .otw-theme-editor-modal .otw-theme-editor-sidebar-header { min-height: 26px; }
+    .otw-theme-editor-modal .otw-theme-editor-list { flex: none; flex-direction: row; overflow-x: auto; }
+    .otw-theme-editor-modal button.otw-theme-editor-item { flex: 0 0 auto; width: auto; }
+    .otw-theme-editor-modal .otw-theme-editor-header { padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+    .otw-theme-editor-modal .otw-theme-editor-identity { flex-basis: 100%; }
+    .otw-theme-editor-modal .otw-theme-editor-header-actions { margin-left: auto; }
+    .otw-theme-editor-modal .otw-theme-editor-tabs { padding: 0 4px; }
+    .otw-theme-editor-modal button.otw-theme-editor-tab { padding: 0 10px; }
+    .otw-theme-editor-modal .otw-theme-editor-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(180px, 40%) minmax(0, 1fr); }
+    .otw-theme-editor-modal .otw-theme-editor-editor { padding: 14px; }
+    .otw-theme-editor-modal .otw-theme-editor-preview-area { border-left: 0; border-top: 1px solid var(--background-modifier-border); }
+    .otw-theme-editor-modal .otw-theme-editor-preview-content { padding: 14px; }
 }

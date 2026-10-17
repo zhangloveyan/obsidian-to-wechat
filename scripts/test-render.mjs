@@ -303,7 +303,7 @@ try {
         assert.ok(layout.scroll > layout.client);
         assert.ok(layout.width <= width, 'article must not overflow viewport');
     }
-    await page.addStyleTag({ content: ':root{--background-primary:#fff;--background-secondary:#f4f4f4;--text-normal:#222;--text-muted:#666;--background-modifier-border:#ddd;--interactive-accent:#7652db;--text-on-accent:white}*{box-sizing:border-box}.modal-container{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0005}.modal{background:white}.modal-content{margin:0;padding:0}.setting-item-heading{font-weight:600;padding-bottom:12px}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45}' });
+    await page.addStyleTag({ content: ':root{--background-primary:#fff;--background-secondary:#f6f6f7;--background-modifier-hover:#e9e9ed;--text-normal:#27272a;--text-muted:#71717a;--text-error:#bf3939;--background-modifier-border:#e3e3e7;--interactive-accent:#7652db;--text-on-accent:white}*{box-sizing:border-box}.modal-container{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0005}.modal{background:white}.modal-content{margin:24px;overflow:auto}.setting-item-heading{font-weight:600;padding-bottom:12px}button,input,textarea{font:inherit}button{cursor:pointer}button:not(.clickable-icon){height:40px;padding:8px 14px;background:white;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 4px #0002;text-align:center;font-size:16px}button:disabled{opacity:.45}' });
     await page.setViewportSize({ width: 1200, height: 900 });
     await page.evaluate(() => {
         window.savedSettings = [];
@@ -313,6 +313,18 @@ try {
     });
     await page.waitForFunction(() => !!document.querySelector('.otw-theme-editor-preview-content > div')?.shadowRoot?.querySelector('h1'));
     assert.equal(await page.getByLabel('主题名称').getAttribute('readonly'), '');
+    const presetAppearance = await page.evaluate(() => {
+        const theme = document.querySelector('.otw-theme-editor-item:not(.active)');
+        const tab = document.querySelector('.otw-theme-editor-tab');
+        const themeStyle = getComputedStyle(theme), tabStyle = getComputedStyle(tab);
+        return { height:themeStyle.height, border:themeStyle.borderTopWidth, shadow:themeStyle.boxShadow, align:themeStyle.textAlign,
+            tabBorder:tabStyle.borderLeftWidth, tabShadow:tabStyle.boxShadow, kind:document.querySelector('.otw-theme-editor-kind').textContent,
+            iconCount:document.querySelectorAll('.otw-theme-editor-icon-btn svg').length };
+    });
+    assert.deepEqual(presetAppearance, { height:'34px', border:'0px', shadow:'none', align:'left', tabBorder:'0px', tabShadow:'none', kind:'内置', iconCount:3 });
+    await page.getByRole('button', { name:'经典', exact:true }).click();
+    await page.waitForFunction(() => document.querySelector('.otw-theme-editor-preview-content > div')?.shadowRoot?.querySelector('h2')?.style.borderLeftWidth === '4px');
+    await page.screenshot({ path:'output/playwright/theme-editor-preset.png' });
     await page.getByRole('button', { name:'编辑副本', exact:true }).click();
     await page.getByLabel('主题名称').fill('Custom test');
     const cssField = page.getByLabel('全局 CSS', { exact:true });
@@ -321,18 +333,27 @@ try {
     const custom = await page.evaluate(() => ({ presets:themePlugin.themeManager.getTheme('default').container, custom:themePlugin.themeManager.getAllThemes().at(-1).container }));
     assert.doesNotMatch(custom.presets, /#123456/);
     assert.match(custom.custom, /#123456/);
-    for (const width of [1200, 390]) {
+    for (const width of [1440, 1200, 800, 390]) {
         await page.setViewportSize({ width, height:900 });
         await page.waitForFunction(() => !!document.querySelector('.otw-theme-editor-preview-content > div')?.shadowRoot?.querySelector('h1'));
         await page.screenshot({ path:'output/playwright/theme-editor-' + width + '.png' });
         const fits = await page.evaluate(() => {
             const modal = document.querySelector('.modal').getBoundingClientRect();
-            return [...document.querySelectorAll('.otw-theme-editor-header input,.otw-theme-editor-header button,.otw-theme-editor-textarea')].every(element => {
+            const controlsFit = [...document.querySelectorAll('.otw-theme-editor-header input,.otw-theme-editor-header button,.otw-theme-editor-textarea,.otw-theme-editor-input,.otw-theme-editor-color-value')].every(element => {
                 const rect = element.getBoundingClientRect(); return rect.left >= modal.left && rect.right <= modal.right;
             });
+            const editor = document.querySelector('.otw-theme-editor-editor').getBoundingClientRect();
+            const preview = document.querySelector('.otw-theme-editor-preview-area').getBoundingClientRect();
+            const previewInside = preview.bottom <= modal.bottom + 1 && preview.height > 120;
+            const separate = editor.right <= preview.left + 1 || editor.bottom <= preview.top + 1;
+            return controlsFit && previewInside && separate;
         });
         assert.ok(fits, 'theme editor controls must fit at ' + width);
     }
+    await page.setViewportSize({ width:1200, height:900 });
+    await page.evaluate(() => document.documentElement.style.cssText = '--background-primary:#202124;--background-secondary:#292a2e;--background-modifier-hover:#36373d;--text-normal:#ededf0;--text-muted:#a5a6b0;--background-modifier-border:#404147;--interactive-accent:#ae98ed');
+    await page.screenshot({ path:'output/playwright/theme-editor-dark.png' });
+    await page.evaluate(() => document.documentElement.removeAttribute('style'));
     await page.getByRole('button', { name:'删除', exact:true }).click();
     await page.waitForFunction(() => savedSettings.at(-1)?.structuredThemes.length === 0);
     await page.getByRole('button', { name:'关闭', exact:true }).click();

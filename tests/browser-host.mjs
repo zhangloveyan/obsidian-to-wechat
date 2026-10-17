@@ -44,6 +44,23 @@ export class Setting {
     setHeading() { this.settingEl.classList.add('setting-item-heading'); return this; }
 }
 export class Notice { constructor(text) { metrics.notices ||= []; metrics.notices.push(text); } }
+export function setIcon(element, icon) {
+    const paths = {
+        plus: ['M12 5v14', 'M5 12h14'],
+        copy: ['M9 8h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2', 'M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2'],
+        'trash-2': ['M3 6h18', 'M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6', 'M10 11v6', 'M14 11v6', 'M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'],
+        x: ['M18 6 6 18', 'm6 6 12 12'],
+    };
+    if (!paths[icon]) throw new Error('Unexpected test icon: ' + icon);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const [key, value] of Object.entries({ viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', 'stroke-width':'2', 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) svg.setAttribute(key, value);
+    for (const d of paths[icon]) {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d); svg.append(path);
+    }
+    element.replaceChildren(svg);
+}
+export function setTooltip(element, text) { element.title = text; }
 export async function requestUrl(options) { throw new Error('Unexpected external request: ' + options.url); }
 export const sanitizeHTMLToDom = html => DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true, ADD_TAGS: ['mjx-container'], ALLOW_UNKNOWN_PROTOCOLS: true });
 export const MarkdownRenderer = {

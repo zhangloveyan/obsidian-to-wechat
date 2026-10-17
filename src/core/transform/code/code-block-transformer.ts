@@ -10,13 +10,15 @@ export function transformCodeBlocks(container: HTMLElement): void {
         const highlighted = highlightCodeElement(code);
         const section = doc.win.createEl('section');
         section.className = 'otw-code-block hljs';
-        const header = doc.win.createSpan();
+        const header = doc.win.createEl('section');
         header.className = 'otw-code-header';
         const dots = doc.win.createSpan();
         dots.className = 'otw-code-dots';
         for (let index = 0; index < 3; index++) {
             const dot = doc.win.createSpan();
             dot.className = 'otw-code-dot otw-code-dot-' + index;
+            // Keep decorations nonempty so HTML cleanup cannot discard them as empty spans.
+            dot.textContent = '\u25cf';
             dots.appendChild(dot);
         }
         const label = doc.win.createSpan();

@@ -162,7 +162,8 @@ export function themeToCSS(theme: StructuredTheme): string {
     // 引用
     if (theme.quote) {
         parts.push(`.otw-content-section blockquote { ${theme.quote} }`);
-        parts.push(`.otw-content-section blockquote p { margin: 0; padding: 0; line-height: inherit; }`);
+        parts.push(`.otw-content-section blockquote p { margin: 0; padding: 0; font-size: inherit; line-height: inherit; }`);
+        parts.push(`.otw-content-section blockquote > p + p { margin-top: 10px; }`);
     }
 
     // 代码
@@ -179,7 +180,7 @@ export function themeToCSS(theme: StructuredTheme): string {
         parts.push(`.otw-content-section .otw-code-dot { ${theme.code.header.dot} }`);
     }
     (theme.code?.header?.colors || ['#ff5f56', '#ffbd2e', '#27c93f']).forEach((color, index) => {
-        parts.push(`.otw-content-section .otw-code-dot-${index} { background-color: ${color}; }`);
+        parts.push(`.otw-content-section .otw-code-dot-${index} { color: ${color}; }`);
     });
 
     // 图片

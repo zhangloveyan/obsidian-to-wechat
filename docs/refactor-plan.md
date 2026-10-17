@@ -87,3 +87,10 @@ src/
 - [Obsidian 管理页](https://community.obsidian.md/account/plugins/markdown-wechat-publisher) 复审为 **Completed**，对应版本 0.1.8、提交 c7199fb；无 Error，当前版本已更新为 0.1.8。依赖检查通过，官方构建复现确认 main.js 字节级一致。
 - 仍有非阻断 Warning：main.js 为 6,323,802 字节，超过 Obsidian Sync Standard 的 5MB 单文件限制，主要来自内置测试图片；许可证和中文 README 未被扫描器识别；CSS 的 `!important`、`text-indent` 兼容性及设置搜索接口建议。另有产物来源证明和文件枚举权限提示，未申请 skip。
 - 三个正式发布附件已复制到 `E:\person\gzh\.obsidian\plugins\markdown-wechat-publisher` 并校验哈希，未修改 data.json。此次未新增真实公众号或付费生图测试；市场自动审核通过不代表这些业务场景已重新人工验收。
+
+## 代码块与引用样式调整（2026-10-17）
+
+- 按确认的视觉稿调整公共渲染：三色圆点使用非空字符并内联颜色，标题栏使用表格式布局，保留 GitHub 高亮、行号与代码区域横向滚动；预览、复制和发布共用结构。
+- 七套内置主题采用 A 方案引用：3px 主题色侧线、浅背景、15px 深灰正体字、无阴影；多段引用保留 10px 段间距。不覆盖已有自定义主题配置。
+- `npm run check` 通过，包含 29 项业务测试、七套主题一致性、源码检查、构建和裁剪回归；新增类名/空 span 清理后的圆点与标题栏布局、窄屏滚动和引用样式检查。ESLint 保留原有 1 条非阻断设置搜索接口建议。
+- 已构建并复制三个插件文件到本地测试目录，SHA-256 一致，data.json 未改动。版本保持 0.1.8，未发布新 Release。针对性 HTML 清理测试不是微信平台完整模拟，公众号保存后的效果尚未真实发布验证；已有草稿不会自动更新样式。

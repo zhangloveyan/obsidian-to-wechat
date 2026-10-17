@@ -14,10 +14,10 @@
 .otw-content-section .otw-callout-content { color: #4a4a4a; font-size: .95em; line-height: 1.7; }
 .otw-content-section .otw-callout-content p { margin: 4px 0; padding: 0; line-height: inherit; }
 .otw-content-section .otw-code-block { display: block; position: relative; color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; overflow: hidden; margin: 1.5em 0; text-align: left; word-spacing: 0; letter-spacing: 0; font: 14px/1.75 Menlo, Monaco, Consolas, "Courier New", monospace; }
-.otw-content-section .otw-code-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0; border-bottom: 1px solid #d8dee4; }
-.otw-content-section .otw-code-dots { display: inline-flex; gap: 6px; }
-.otw-content-section .otw-code-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
-.otw-content-section .otw-code-language { font: 12px/1 sans-serif; color: #57606a; }
+.otw-content-section .otw-code-header { display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; border-bottom: 1px solid #d8dee4; line-height: 13px; }
+.otw-content-section .otw-code-dots { display: table-cell; vertical-align: middle; white-space: nowrap; user-select: none; }
+.otw-content-section .otw-code-dot { display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle; }
+.otw-content-section .otw-code-language { display: table-cell; text-align: right; vertical-align: middle; font: 12px/13px sans-serif; color: #697482; }
 .otw-content-section .otw-code-body { display: flex; width: 100%; padding: 0; margin: 0; background: transparent; color: inherit; font: inherit; line-height: 1.75; white-space: nowrap; text-indent: 0; }
 .otw-content-section .otw-line-numbers { display: block; flex: 0 0 auto; padding: 10px 10px 12px; border-right: 1px solid #eee; color: #8c959f; user-select: none; }
 .otw-content-section .otw-line-numbers > span { display: block; text-align: right; line-height: 1.75; }

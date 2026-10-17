@@ -50,8 +50,8 @@ try {
             const doc = document.querySelector('iframe').contentDocument;
             doc.body.replaceChildren(article.element.cloneNode(true));
             doc.body.style.margin = '0';
-            const properties = ['color', 'backgroundColor', 'fontSize', 'lineHeight', 'borderBottomColor', 'borderBottomWidth', 'paddingLeft', 'marginTop', 'whiteSpace'];
-            const inspect = root => ['h1','h2','h3','h4','h5','h6','p','.otw-list-item','.otw-code-block','.otw-code-body','th','td'].map(selector => {
+            const properties = ['color', 'backgroundColor', 'fontSize', 'fontStyle', 'lineHeight', 'borderBottomColor', 'borderBottomWidth', 'borderLeftWidth', 'paddingLeft', 'marginTop', 'whiteSpace', 'display', 'boxShadow'];
+            const inspect = root => ['h1','h2','h3','h4','h5','h6','p','blockquote','.otw-list-item','.otw-code-block','.otw-code-header','.otw-code-dot','.otw-code-body','th','td'].map(selector => {
                 const el = root.querySelector(selector);
                 if (!el) return null;
                 const style = el.ownerDocument.defaultView.getComputedStyle(el);
@@ -65,6 +65,12 @@ try {
                 stageCount: document.querySelectorAll('.otw-render-stage').length,
                 balanced: RenderTest.metrics.loaded === RenderTest.metrics.unloaded,
                 headings: preview.shadowRoot.querySelectorAll('h1,h2,h3,h4,h5,h6').length,
+                quote: (() => {
+                    const style = getComputedStyle(preview.shadowRoot.querySelector('blockquote'));
+                    return { border:style.borderLeftWidth, font:style.fontStyle, size:style.fontSize, color:style.color, shadow:style.boxShadow };
+                })(),
+                header: getComputedStyle(preview.shadowRoot.querySelector('.otw-code-header')).display,
+                dots: Array.from(preview.shadowRoot.querySelector('.otw-code-block').querySelectorAll('.otw-code-dot')).map(dot => dot.textContent),
             };
         }, id);
         assert.equal(result.sameHtml, true, id + ': same HTML');
@@ -74,8 +80,82 @@ try {
         assert.equal(result.stageCount, 0);
         assert.equal(result.balanced, true);
         assert.ok(result.headings >= 6);
+        assert.deepEqual(result.quote, { border:'3px', font:'normal', size:'15px', color:'rgb(68, 68, 68)', shadow:'none' });
+        assert.equal(result.header, 'table');
+        assert.deepEqual(result.dots, ['\u25cf','\u25cf','\u25cf']);
         console.log('PASS canonical preview/export: ' + id);
     }
+    await mkdir('output/playwright', { recursive: true });
+    const quoteCodeMarkdown = [
+        '## 安装与运行',
+        '```bash\ngit clone https://github.com/JCodesMore/ai-website-cloner-template.git\ncd my-clone\nnpm install\nnpm run check\n```',
+        '> 好的排版，让读者注意到内容本身。',
+        '> 写作不只是把想法记下来，更是把它们重新整理清楚。\n>\n> **先表达清楚，再考虑修饰**，留一些空白，让重要的话有被看见的空间。',
+    ].join('\n\n');
+    for (const width of [750, 343]) {
+        const compatibility = await page.evaluate(async ({ width, markdown }) => {
+            const theme = RenderTest.builtinStructuredThemes.find(theme => theme.id === 'orange');
+            const article = await RenderTest.ArticleRenderer.render({ app:{}, markdown, themeCss:RenderTest.themeToCSS(theme) });
+            const preview = document.querySelector('#preview'); preview.style.width = width + 'px';
+            RenderTest.ArticleRenderer.mount(preview, article);
+            const doc = document.querySelector('iframe').contentDocument;
+            const cleaned = article.element.cloneNode(true);
+            const header = cleaned.querySelector('.otw-code-header');
+            const dots = [...header.querySelectorAll('.otw-code-dot')];
+            const label = header.querySelector('.otw-code-language');
+            const scroll = cleaned.querySelector('.otw-code-scroll');
+            const numbers = [...cleaned.querySelectorAll('.otw-line-numbers > span')];
+            const code = cleaned.querySelector('.otw-code-text');
+            // Target the reported failure mode, not a complete emulation of WeChat's sanitizer.
+            for (const span of [...cleaned.querySelectorAll('span')].reverse()) if (!span.hasChildNodes()) span.remove();
+            for (const element of [cleaned, ...cleaned.querySelectorAll('*')]) {
+                element.removeAttribute('class');
+                if (['flex', 'inline-flex'].includes(element.style.display) && header.contains(element)) element.style.removeProperty('display');
+            }
+            document.querySelector('iframe').style.width = width + 'px';
+            doc.body.replaceChildren(cleaned);
+            const quote = cleaned.querySelectorAll('blockquote')[1];
+            const paragraphs = quote.querySelectorAll('p');
+            const labelBounds = label.getBoundingClientRect();
+            const dotsBounds = dots.at(-1).getBoundingClientRect();
+            const numberLeft = numbers[0].getBoundingClientRect().left;
+            scroll.scrollLeft = 70;
+            return {
+                dots:dots.filter(dot => cleaned.contains(dot)).map(dot => ({ text:dot.textContent, color:doc.defaultView.getComputedStyle(dot).color })),
+                headerDisplay:doc.defaultView.getComputedStyle(header).display,
+                labelRight:labelBounds.left > dotsBounds.right && labelBounds.width > 0,
+                numbers:numbers.map(number => number.textContent),
+                lineHeightMatches:doc.defaultView.getComputedStyle(code).lineHeight === doc.defaultView.getComputedStyle(numbers[0]).lineHeight,
+                horizontalOverflow:scroll.scrollWidth > scroll.clientWidth,
+                scrolled:scroll.scrollLeft,
+                fixedNumbers:numbers[0].getBoundingClientRect().left === numberLeft,
+                quoteGap:doc.defaultView.getComputedStyle(paragraphs[1]).marginTop,
+                quoteSize:doc.defaultView.getComputedStyle(paragraphs[0]).fontSize,
+                quoteColor:doc.defaultView.getComputedStyle(quote).color,
+                preview:preview.shadowRoot.querySelector('.otw-content-section').outerHTML === article.html,
+            };
+        }, { width, markdown:quoteCodeMarkdown });
+        assert.deepEqual(compatibility.dots, [
+            { text:'\u25cf', color:'rgb(255, 95, 86)' },
+            { text:'\u25cf', color:'rgb(255, 189, 46)' },
+            { text:'\u25cf', color:'rgb(39, 201, 63)' },
+        ]);
+        assert.equal(compatibility.headerDisplay, 'table');
+        assert.ok(compatibility.labelRight);
+        assert.deepEqual(compatibility.numbers, ['1','2','3','4']);
+        assert.ok(compatibility.lineHeightMatches && compatibility.fixedNumbers && compatibility.preview);
+        assert.equal(compatibility.horizontalOverflow, width === 343);
+        if (width === 343) assert.ok(compatibility.scrolled > 0);
+        assert.equal(compatibility.quoteGap, '10px');
+        assert.equal(compatibility.quoteSize, '15px');
+        assert.equal(compatibility.quoteColor, 'rgb(68, 68, 68)');
+        await page.locator('#preview .otw-content-section').screenshot({ path:'output/playwright/code-quote-' + width + '.png' });
+    }
+    await page.evaluate(() => {
+        document.querySelector('#preview').style.width = '750px';
+        document.querySelector('iframe').style.width = '750px';
+    });
+    console.log('PASS nonempty code dots, class-free header layout, horizontal scrolling and multi-paragraph quotes');
     const regression = await page.evaluate(async () => {
         const theme = structuredClone(RenderTest.builtinStructuredThemes[0]);
         theme.title.h2.after = 'content:"*"; display:inline; color:#ff0000;';
@@ -157,7 +237,7 @@ try {
         const pic = new RenderTest.TFile('notes/pic.png'); pic.extension = 'png';
         const dataUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWQAAAABJRU5ErkJggg==';
         const bytes = Uint8Array.from(atob(dataUrl.split(',')[1]), c => c.charCodeAt(0)).buffer;
-        const markdown = '# Title\n\nFirst line\nSecond line\n\n![](pic.png)\n\n<a class="internal-link"><img src="pic.png"></a>\n\n<span class="internal-embed image-embed" src="pic.png"></span>';
+        const markdown = '# Title\n\nFirst line\nSecond line\n\n> First quote paragraph\n>\n> Second quote paragraph\n\n```bash\nnpm install\nnpm run check\n```\n\n![](pic.png)\n\n<a class="internal-link"><img src="pic.png"></a>\n\n<span class="internal-embed image-embed" src="pic.png"></span>';
         const app = { workspace: { getActiveViewOfType: () => null, getLeavesOfType: () => [] },
             metadataCache: { getFirstLinkpathDest: () => pic }, vault: { read: async () => markdown, getResourcePath: () => 'app://vault/notes/pic.png',
                 getAbstractFileByPath: path => path === pic.path ? pic : file, readBinary: async () => bytes } };
@@ -203,7 +283,6 @@ try {
     assert.equal(outputs.plain, outputs.markdown);
     assert.ok(outputs.wrongCover && outputs.duplicate && outputs.stopped);
     console.log('PASS preview/copy/publish parity, local assets, cover isolation, duplicate submission and unload');
-    await mkdir('output/playwright', { recursive: true });
     for (const width of [1200, 390]) {
         await page.setViewportSize({ width, height: 900 });
         await page.evaluate(async width => {

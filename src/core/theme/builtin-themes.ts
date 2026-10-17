@@ -38,11 +38,11 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             item: 'font-size: 1em; color: #000000; line-height: 1.8;',
             taskList: 'list-style: none; font-size: 1em; color: #000000; line-height: 1.8;',
         },
-        quote: 'border-left: 4px solid #e0e0e0; border-radius: 6px; padding: 10px 16px; background: #f6f8fa; margin: 0.8em 0; color: #6a737d; font-style: italic; word-wrap: break-word;',
+        quote: 'border: 0; border-left: 3px solid #555b64; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f6f7f9; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
         code: {
             header: {
-                container: 'display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0;',
-                dot: 'display: inline-block; width: 12px; height: 12px; border-radius: 50%;',
+                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
+                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
                 colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
             },
             block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
@@ -100,11 +100,11 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             item: 'margin: .45em 0; font-size: 1em; color: rgba(51, 51, 51, 1); line-height: 1.75;',
             taskList: 'list-style: none; margin: .45em 0; font-size: 1em; color: rgba(51, 51, 51, 1); line-height: 1.75;',
         },
-        quote: 'margin: 1.25em 0; padding: 1em 1em 1em 1.2em; background: #f7f7f7; border-left: 4px solid #333333; border-radius: 6px; color: #555555; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); word-wrap: break-word;',
+        quote: 'border: 0; border-left: 3px solid #333333; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f7f7f7; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
         code: {
             header: {
-                container: 'margin-bottom: 0; display: flex; gap: 6px;',
-                dot: 'display: inline-block; width: 12px; height: 12px; border-radius: 50%;',
+                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
+                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
                 colors: ['#ff5f57', '#febc2e', '#28c840'],
             },
             block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
@@ -162,11 +162,11 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
             taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
         },
-        quote: 'border-left: 4px solid #262626; border-radius: 6px; padding: 10px 10px; background: #fafafa; margin: 0.8em 0; color: #404040; font-style: italic; word-wrap: break-word;',
+        quote: 'border: 0; border-left: 3px solid #262626; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #fafafa; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
         code: {
             header: {
-                container: 'display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0;',
-                dot: 'display: inline-block; width: 12px; height: 12px; border-radius: 50%;',
+                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
+                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
                 colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
             },
             block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
@@ -224,11 +224,11 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
             taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
         },
-        quote: 'border-left: 4px solid #ef7060; border-radius: 6px; padding: 10px 10px; background: #fff5f4; margin: 0.8em 0; color: #d64b3b; font-style: italic; word-wrap: break-word;',
+        quote: 'border: 0; border-left: 3px solid #ef7060; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #fff7f5; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
         code: {
             header: {
-                container: 'display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0;',
-                dot: 'display: inline-block; width: 12px; height: 12px; border-radius: 50%;',
+                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
+                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
                 colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
             },
             block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
@@ -286,11 +286,11 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
             taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
         },
-        quote: 'border-left: 4px solid #9F7AEA; border-radius: 6px; padding: 10px 10px; background: #f5f3ff; margin: 0.8em 0; color: #6B46C1; font-style: italic; word-wrap: break-word;',
+        quote: 'border: 0; border-left: 3px solid #9F7AEA; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f9f7fd; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
         code: {
             header: {
-                container: 'display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0;',
-                dot: 'display: inline-block; width: 12px; height: 12px; border-radius: 50%;',
+                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
+                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
                 colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
             },
             block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
@@ -348,11 +348,11 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
             taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
         },
-        quote: 'border-left: 4px solid #1E90FF; border-radius: 6px; padding: 10px 10px; background: #F5F9FF; margin: 0.8em 0; color: #6a737d; font-style: italic; word-wrap: break-word;',
+        quote: 'border: 0; border-left: 3px solid #1e80db; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f3f8fd; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
         code: {
             header: {
-                container: 'display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0;',
-                dot: 'display: inline-block; width: 12px; height: 12px; border-radius: 50%;',
+                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
+                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
                 colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
             },
             block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
@@ -410,11 +410,11 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
             taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
         },
-        quote: 'border-left: 4px solid #6b7280; border-radius: 6px; padding: 10px 10px; background: #f4f5f5; margin: 0.8em 0; color: #2f3437; font-style: italic; word-wrap: break-word;',
+        quote: 'border: 0; border-left: 3px solid #6b7280; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f6f7f8; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
         code: {
             header: {
-                container: 'display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0;',
-                dot: 'display: inline-block; width: 12px; height: 12px; border-radius: 50%;',
+                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
+                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
                 colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
             },
             block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',

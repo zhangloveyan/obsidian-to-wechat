@@ -39,6 +39,8 @@ try {
     await page.addStyleTag({ content: await readFile('styles.css', 'utf8') + '\nh4,h5,h6{color:magenta!important;margin-top:99px!important;}body{display:flex;gap:12px;font-family:Arial;}' });
     await page.addScriptTag({ content: bundle.outputFiles[0].text });
     const themes = await page.evaluate(() => RenderTest.builtinStructuredThemes.map(theme => theme.id));
+    const editorialIds = ['ink','bamboo','sky','cinnabar'];
+    assert.deepEqual(themes, ['default','wechat-classic','minimal',...editorialIds]);
     for (const id of themes) {
         const result = await page.evaluate(async id => {
             const theme = RenderTest.builtinStructuredThemes.find(theme => theme.id === id);
@@ -72,6 +74,10 @@ try {
                 })(),
                 header: getComputedStyle(preview.shadowRoot.querySelector('.otw-code-header')).display,
                 dots: Array.from(preview.shadowRoot.querySelector('.otw-code-block').querySelectorAll('.otw-code-dot')).map(dot => dot.textContent),
+                titles: ['h1','h2','h3'].map(selector => {
+                    const style = getComputedStyle(preview.shadowRoot.querySelector(selector));
+                    return { size:parseFloat(style.fontSize), borders:[style.borderTopWidth,style.borderBottomWidth,style.borderLeftWidth], background:style.backgroundColor };
+                }),
             };
         }, id);
         assert.equal(result.sameHtml, true, id + ': same HTML');
@@ -82,12 +88,35 @@ try {
         assert.equal(result.stageCount, 0);
         assert.equal(result.balanced, true);
         assert.ok(result.headings >= 6);
-        assert.deepEqual(result.quote, { border:'3px', font:'normal', size:'15px', color:'rgb(68, 68, 68)', shadow:'none' });
+        assert.deepEqual(result.quote, { border:'3px', font:'normal', size:'15px', color:editorialIds.includes(id) ? 'rgb(75, 80, 85)' : 'rgb(68, 68, 68)', shadow:'none' });
         assert.equal(result.header, 'table');
         assert.deepEqual(result.dots, ['\u25cf','\u25cf','\u25cf']);
+        if (editorialIds.includes(id)) {
+            assert.ok(result.titles[0].size > result.titles[1].size && result.titles[1].size > result.titles[2].size, id + ': distinct heading levels');
+            assert.ok(result.titles.every(title => title.borders.some(border => parseFloat(border) > 0) || title.background !== 'rgba(0, 0, 0, 0)'), id + ': all three heading levels must have a visible treatment');
+        }
         console.log('PASS canonical preview/export: ' + id);
     }
     await mkdir('output/playwright', { recursive: true });
+    const headingMarkdown = '# 把写作还给内容\n\n一级标题：文章的核心主题。\n\n## 先把结构搭起来\n\n二级标题：清晰划分章节内容。\n\n### 给段落留一点空间\n\n三级标题：在章节中继续展开细节。\n\n> 好的排版，让读者注意到内容本身。\n\n```javascript\nconst article = {\n  title: "把写作还给内容",\n  ready: true,\n};\n```';
+    for (const id of editorialIds) {
+        for (const width of [750, 343]) {
+            const layout = await page.evaluate(async ({ id, width, markdown }) => {
+                const theme = RenderTest.builtinStructuredThemes.find(theme => theme.id === id);
+                const host = document.querySelector('#preview'); host.style.width = width + 'px';
+                await RenderTest.ArticleRenderer.renderToElement({ app:{}, markdown, themeCss:RenderTest.themeToCSS(theme), container:host });
+                const article = host.shadowRoot.querySelector('.otw-content-section');
+                const bounds = article.getBoundingClientRect();
+                const headings = [...article.querySelectorAll('h1,h2,h3')].map(element => element.getBoundingClientRect());
+                return { fits:headings.every(heading => heading.left >= bounds.left && heading.right <= bounds.right + 1),
+                    separate:headings.every((heading, index) => !index || heading.top > headings[index - 1].bottom),
+                    overflow:host.scrollWidth > host.clientWidth };
+            }, { id, width, markdown:headingMarkdown });
+            assert.ok(layout.fits && layout.separate && !layout.overflow, id + ': headings must fit at ' + width);
+            await page.locator('#preview .otw-content-section').screenshot({path:'output/playwright/theme-' + id + '-' + width + '.png'});
+        }
+    }
+    console.log('PASS all editorial H1/H2/H3 treatments at desktop and mobile widths');
     const quoteCodeMarkdown = [
         '## 安装与运行',
         '```bash\ngit clone https://github.com/JCodesMore/ai-website-cloner-template.git\ncd my-clone\nnpm install\nnpm run check\n```',
@@ -96,7 +125,7 @@ try {
     ].join('\n\n');
     for (const width of [750, 343]) {
         const compatibility = await page.evaluate(async ({ width, markdown }) => {
-            const theme = RenderTest.builtinStructuredThemes.find(theme => theme.id === 'orange');
+            const theme = RenderTest.builtinStructuredThemes.find(theme => theme.id === 'ink');
             const article = await RenderTest.ArticleRenderer.render({ app:{}, markdown, themeCss:RenderTest.themeToCSS(theme) });
             const preview = document.querySelector('#preview'); preview.style.width = width + 'px';
             RenderTest.ArticleRenderer.mount(preview, article);
@@ -150,7 +179,7 @@ try {
         if (width === 343) assert.ok(compatibility.scrolled > 0);
         assert.equal(compatibility.quoteGap, '10px');
         assert.equal(compatibility.quoteSize, '15px');
-        assert.equal(compatibility.quoteColor, 'rgb(68, 68, 68)');
+        assert.equal(compatibility.quoteColor, 'rgb(75, 80, 85)');
         await page.locator('#preview .otw-content-section').screenshot({ path:'output/playwright/code-quote-' + width + '.png' });
     }
     await page.evaluate(() => {

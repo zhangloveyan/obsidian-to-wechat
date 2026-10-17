@@ -8,7 +8,7 @@ export class ThemeManager {
 
     getAllThemes(): StructuredTheme[] {
         const ids = new Set(builtinStructuredThemes.map(theme => theme.id));
-        const custom = this.settings.getSettings().structuredThemes.filter(theme => !ids.has(theme.id));
+        const custom = this.settings.getSettings().structuredThemes.filter(theme => !theme.isPreset && !ids.has(theme.id));
         return structuredClone([...builtinStructuredThemes, ...custom.map(theme => ({ ...theme, isPreset: false }))]);
     }
 

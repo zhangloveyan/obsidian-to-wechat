@@ -93,6 +93,8 @@ The plugin creates WeChat drafts. It does not broadcast articles to subscribers.
 
 The theme editor, article preview, clipboard, and publishing use the same formatting pipeline. Built-in themes are read-only; choose Edit copy (`编辑副本`) to customize a separate theme.
 
+Seven presets are included: Default (默认), Classic (经典), Minimal (极简), Ink (墨白), Bamboo (青竹), Sky (晴蓝), and Cinnabar (朱砂), with styles for heading levels, quotes, code blocks, and tables.
+
 ### Cover cropping
 
 When publishing, choose an article image or a local file as the cover, then confirm to open the crop dialog:

@@ -3,7 +3,7 @@
  */
 import type { StructuredTheme } from './theme-types';
 
-export const builtinStructuredThemes: StructuredTheme[] = [
+const coreThemes: StructuredTheme[] = [
     {
         id: 'default',
         name: '默认',
@@ -190,252 +190,79 @@ export const builtinStructuredThemes: StructuredTheme[] = [
             backref: 'color: #262626; text-decoration: none; font-size: 0.9em;',
         },
     },
-    {
-        id: 'orange',
-        name: '橙心',
-        isVisible: true,
-        isPreset: true,
-        container: 'font-size: 16px; color: #4a4a4a; line-height: 1.8; letter-spacing: 0.03em;',
-        title: {
-            h1: {
-                base: 'margin: 32px 0 0; font-size: 2em; letter-spacing: -0.03em; line-height: 1.5; border-bottom: 2px solid #d64b3b;',
-                content: 'font-weight: bold; color: #d64b3b;',
-                after: '',
-            },
-            h2: {
-                base: 'margin: 28px 0 0; font-size: 1.5em; letter-spacing: -0.02em; border-bottom: 2px solid #ef7060; line-height: 1.2;',
-                content: 'font-weight: bold; color: #ef7060;',
-                after: '',
-            },
-            h3: {
-                base: 'margin: 24px 0 0; font-size: 1.25em; letter-spacing: -0.01em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #f18070;',
-                after: '',
-            },
-            base: {
-                base: 'margin: 20px 0 14px; font-size: 1em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #f39080;',
-                after: '',
-            },
-        },
-        paragraph: 'line-height: 1.8; margin-top: 1em; font-size: 1em;',
-        list: {
-            container: 'padding-left: 32px; color: #4a4a4a;',
-            item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-            taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-        },
-        quote: 'border: 0; border-left: 3px solid #ef7060; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #fff7f5; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
-        code: {
-            header: {
-                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
-                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
-                colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
-            },
-            block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
-            inline: 'background: #fff8f7; padding: 2px 6px; border-radius: 4px; color: #333; font-size: 14px; border: 1px solid #ffe8e6;',
-        },
-        image: 'max-width: 100%; height: auto; margin: 1em auto; display: block;',
-        link: 'color: #ef7060; text-decoration: none; border-bottom: 1px solid #ef7060;',
-        emphasis: {
-            strong: 'font-weight: bold; color: #4a4a4a;',
-            em: 'font-style: italic; color: #4a4a4a;',
-            del: 'text-decoration: line-through; color: #4a4a4a;',
-        },
-        table: {
-            container: 'width: 100%; margin: 1em 0; border-collapse: collapse; border: 1px solid #ffe8e6;',
-            header: 'background: #fff8f7; font-weight: bold; color: #4a4a4a; border-bottom: 2px solid #ffe8e6; font-size: 1em;',
-            cell: 'border: 1px solid #f0f0f0; color: #4a4a4a; font-size: 1em;',
-        },
-        hr: 'border: none; border-top: 1px solid #ffe8e6; margin: 20px 0;',
-        footnote: {
-            ref: 'color: #ef7060; text-decoration: none; font-size: 0.9em;',
-            backref: 'color: #ef7060; text-decoration: none; font-size: 0.9em;',
-        },
-    },
-    {
-        id: 'elegant',
-        name: '优雅',
-        isVisible: true,
-        isPreset: true,
-        container: 'font-size: 16px; color: #4a4a4a; line-height: 1.8; letter-spacing: 0.03em;',
-        title: {
-            h1: {
-                base: 'margin: 32px 0 0; font-size: 2em; letter-spacing: -0.03em; line-height: 1.5; border-bottom: 2px solid #553C9A;',
-                content: 'font-weight: bold; color: #553C9A;',
-                after: '',
-            },
-            h2: {
-                base: 'margin: 28px 0 0; font-size: 1.5em; letter-spacing: -0.02em; border-bottom: 2px solid #9F7AEA; line-height: 1.2;',
-                content: 'font-weight: bold; color: #9F7AEA;',
-                after: '',
-            },
-            h3: {
-                base: 'margin: 24px 0 0; font-size: 1.25em; letter-spacing: -0.01em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #805AD5;',
-                after: '',
-            },
-            base: {
-                base: 'margin: 20px 0 14px; font-size: 1em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #805AD5;',
-                after: '',
-            },
-        },
-        paragraph: 'line-height: 1.8; margin-top: 1em; font-size: 1em;',
-        list: {
-            container: 'padding-left: 32px; color: #4a4a4a;',
-            item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-            taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-        },
-        quote: 'border: 0; border-left: 3px solid #9F7AEA; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f9f7fd; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
-        code: {
-            header: {
-                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
-                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
-                colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
-            },
-            block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
-            inline: 'background: #f8f8f8; padding: 2px 6px; border-radius: 4px; color: #333; font-size: 14px; border: 1px solid #eee;',
-        },
-        image: 'max-width: 100%; height: auto; margin: 1em auto; display: block;',
-        link: 'color: #805AD5; text-decoration: none; border-bottom: 1px solid #9F7AEA;',
-        emphasis: {
-            strong: 'font-weight: bold; color: #4a4a4a;',
-            em: 'font-style: italic; color: #4a4a4a;',
-            del: 'text-decoration: line-through; color: #4a4a4a;',
-        },
-        table: {
-            container: 'width: 100%; margin: 1em 0; border-collapse: collapse; border: 1px solid #e1e4e8;',
-            header: 'background: #f6f8fa; font-weight: bold; color: #4a4a4a; border-bottom: 2px solid #e1e4e8; font-size: 1em;',
-            cell: 'border: 1px solid #f0f0f0; color: #4a4a4a; font-size: 1em;',
-        },
-        hr: 'border: none; border-top: 1px solid #f0f0f0; margin: 20px 0;',
-        footnote: {
-            ref: 'color: #805AD5; text-decoration: none; font-size: 0.9em;',
-            backref: 'color: #805AD5; text-decoration: none; font-size: 0.9em;',
-        },
-    },
-    {
-        id: 'royal-blue',
-        name: '宝蓝',
-        isVisible: true,
-        isPreset: true,
-        container: 'font-size: 16px; color: #4a4a4a; line-height: 1.8; letter-spacing: 0.03em;',
-        title: {
-            h1: {
-                base: 'margin: 32px 0 0; font-size: 2em; letter-spacing: -0.03em; line-height: 1.5; border-bottom: 2px solid #1E90FF;',
-                content: 'font-weight: bold; color: #1E90FF;',
-                after: '',
-            },
-            h2: {
-                base: 'margin: 28px 0 0; font-size: 1.5em; letter-spacing: -0.02em; border-left: 4px solid #1E90FF; padding-left: 12px; line-height: 1.5;',
-                content: 'font-weight: bold; color: #3B9DFF;',
-                after: '',
-            },
-            h3: {
-                base: 'margin: 24px 0 0; font-size: 1.25em; letter-spacing: -0.01em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #57A9FF;',
-                after: '',
-            },
-            base: {
-                base: 'margin: 20px 0 0; font-size: 1em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #74B6FF;',
-                after: '',
-            },
-        },
-        paragraph: 'line-height: 1.8; margin-top: 1em; font-size: 1em;',
-        list: {
-            container: 'padding-left: 32px; color: #4a4a4a;',
-            item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-            taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-        },
-        quote: 'border: 0; border-left: 3px solid #1e80db; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f3f8fd; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
-        code: {
-            header: {
-                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
-                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
-                colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
-            },
-            block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
-            inline: 'background: #F8FBFF; padding: 2px 6px; border-radius: 4px; color: #333; font-size: 14px; border: 1px solid #E6F0FF;',
-        },
-        image: 'max-width: 100%; height: auto; margin: 1em auto; display: block;',
-        link: 'color: #1E90FF; text-decoration: none; border-bottom: 1px solid #1E90FF;',
-        emphasis: {
-            strong: 'font-weight: bold; color: #4a4a4a;',
-            em: 'font-style: italic; color: #4a4a4a;',
-            del: 'text-decoration: line-through; color: #4a4a4a;',
-        },
-        table: {
-            container: 'width: 100%; margin: 1em 0; border-collapse: collapse; border: 1px solid #E6F0FF;',
-            header: 'background: #F8FBFF; font-weight: bold; color: #4a4a4a; border-bottom: 2px solid #E6F0FF; font-size: 1em;',
-            cell: 'border: 1px solid #f0f0f0; color: #4a4a4a; font-size: 1em;',
-        },
-        hr: 'border: none; border-top: 1px solid #E6F0FF; margin: 20px 0;',
-        footnote: {
-            ref: 'color: #1E90FF; text-decoration: none; font-size: 0.9em;',
-            backref: 'color: #1E90FF; text-decoration: none; font-size: 0.9em;',
-        },
-    },
-    {
-        id: 'academic',
-        name: '学术',
-        isVisible: true,
-        isPreset: true,
-        container: 'font-size: 16px; color: #4a4a4a; line-height: 1.8; letter-spacing: 0.03em;',
-        title: {
-            h1: {
-                base: 'margin: 32px 0 0; font-size: 2em; letter-spacing: -0.03em; line-height: 1.5; border-bottom: 2px solid #2f3437;',
-                content: 'font-weight: bold; color: #2f3437;',
-                after: '',
-            },
-            h2: {
-                base: 'margin: 28px 0 0; font-size: 1.5em; letter-spacing: -0.02em; border-left: 4px solid #6b7280; padding-left: 12px; line-height: 1.5;',
-                content: 'font-weight: bold; color: #3f464a;',
-                after: '',
-            },
-            h3: {
-                base: 'margin: 24px 0 0; font-size: 1.25em; letter-spacing: -0.01em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #4b5358;',
-                after: '',
-            },
-            base: {
-                base: 'margin: 20px 0 0; font-size: 1em; line-height: 1.5;',
-                content: 'font-weight: bold; color: #6b7280;',
-                after: '',
-            },
-        },
-        paragraph: 'line-height: 1.8; margin-top: 1em; font-size: 1em;',
-        list: {
-            container: 'padding-left: 32px; color: #4a4a4a;',
-            item: 'font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-            taskList: 'list-style: none; font-size: 1em; color: #4a4a4a; line-height: 1.8;',
-        },
-        quote: 'border: 0; border-left: 3px solid #6b7280; border-radius: 0 4px 4px 0; padding: 12px 16px; background: #f6f7f8; margin: 20px 0; color: #444444; font-size: 15px; line-height: 1.8; font-style: normal; word-wrap: break-word;',
-        code: {
-            header: {
-                container: 'display: table; table-layout: fixed; width: 100%; padding: 10px 13px; margin: 0; line-height: 13px;',
-                dot: 'display: inline-block; margin-right: 5px; font: 20px/13px Arial, sans-serif; vertical-align: middle;',
-                colors: ['#ff5f56', '#ffbd2e', '#27c93f'],
-            },
-            block: 'color: #24292f; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 0; margin: 1.5em 0; font-size: 14px; line-height: 1.75;',
-            inline: 'background: #f4f5f5; padding: 2px 6px; border-radius: 4px; color: #2f3437; font-size: 14px; border: 1px solid #6b7280;',
-        },
-        image: 'max-width: 100%; height: auto; margin: 1em auto; display: block;',
-        link: 'color: #3f464a; text-decoration: none; border-bottom: 1px solid #6b7280;',
-        emphasis: {
-            strong: 'font-weight: 600; color: #4a4a4a;',
-            em: 'font-style: italic; color: #4a4a4a;',
-            del: 'text-decoration: line-through; color: #4a4a4a;',
-        },
-        table: {
-            container: 'width: 100%; margin: 1em 0; border-collapse: collapse; border: 1px solid #e1e4e8;',
-            header: 'background: #f6f8fa; font-weight: bold; color: #4a4a4a; border-bottom: 2px solid #e1e4e8; font-size: 1em;',
-            cell: 'border: 1px solid #f0f0f0; color: #4a4a4a; font-size: 1em;',
-        },
-        hr: 'border: none; border-top: 1px solid #f0f0f0; margin: 20px 0;',
-        footnote: {
-            ref: 'color: #5D4037; text-decoration: none; font-size: 0.9em;',
-            backref: 'color: #5D4037; text-decoration: none; font-size: 0.9em;',
-        },
-    },
 ];
+
+const sansFont = '-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
+const serifFont = '"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif';
+
+function createEditorialTheme(id: string, name: string, accent: string, tint: string): StructuredTheme {
+    const theme = structuredClone(coreThemes[0]);
+    Object.assign(theme, {
+        id, name,
+        container: `font-family:${sansFont};font-size:16px;color:#292c30;line-height:1.85;letter-spacing:0;`,
+        paragraph: 'margin:14px 0;line-height:1.85;font-size:16px;text-indent:0;text-align:left;',
+        quote: `border:0;border-left:3px solid ${accent};border-radius:0 4px 4px 0;background:${tint};padding:12px 16px;margin:20px 0;color:#4b5055;font-size:15px;line-height:1.85;font-style:normal;`,
+        link: `color:${accent};text-decoration:none;border-bottom:1px solid ${accent};`,
+        image: 'display:block;max-width:100%;height:auto;margin:20px auto;border-radius:4px;',
+        hr: 'border:0;border-top:1px solid #e6e8eb;margin:26px 0;',
+    });
+    theme.title = {
+        h1: { base:'margin:32px 0 20px;padding:0;font-size:27px;line-height:1.5;letter-spacing:0;', content:'color:#202328;font-weight:700;', after:'' },
+        h2: { base:'margin:28px 0 12px;padding:0;font-size:20px;line-height:1.5;letter-spacing:0;', content:`color:${accent};font-weight:700;`, after:'' },
+        h3: { base:'margin:24px 0 10px;padding:0;font-size:17px;line-height:1.55;letter-spacing:0;', content:'color:#30343a;font-weight:650;', after:'' },
+        base: { base:'margin:20px 0 10px;padding:0;font-size:16px;line-height:1.6;letter-spacing:0;', content:'color:#454b53;font-weight:600;', after:'' },
+    };
+    theme.list = {
+        container:'margin:14px 0;padding:0;color:#292c30;',
+        item:'margin:5px 0;font-size:16px;color:#292c30;line-height:1.85;',
+        taskList:'margin:5px 0;font-size:16px;color:#292c30;line-height:1.85;',
+    };
+    theme.emphasis = {
+        strong:'font-weight:700;color:#202328;',
+        em:'font-style:italic;color:#515761;',
+        del:'text-decoration:line-through;color:#89909a;',
+    };
+    theme.table = {
+        container:'width:100%;margin:20px 0;border-collapse:collapse;border:1px solid #e3e7eb;',
+        header:`background:${tint};color:${accent};font-weight:600;font-size:14px;text-align:left;border:1px solid #e3e7eb;`,
+        cell:'font-size:14px;line-height:1.7;color:#454b53;border:1px solid #e3e7eb;text-align:left;',
+    };
+    theme.code.block = 'color:#24292f;background:#f6f8fa;border:1px solid #dde2e7;border-radius:6px;padding:0;margin:20px 0;font-size:14px;line-height:1.75;';
+    theme.code.inline = `background:${tint};padding:2px 5px;border-radius:3px;color:${accent};font-size:14px;`;
+    theme.footnote = {
+        ref:`color:${accent};text-decoration:none;font-size:0.9em;`,
+        backref:`color:${accent};text-decoration:none;font-size:0.9em;`,
+    };
+    return theme;
+}
+
+const ink = createEditorialTheme('ink', '墨白', '#414851', '#f6f7f8');
+ink.title.h1.base += 'padding-bottom:14px;border-bottom:2px solid #30363e;';
+ink.title.h2.base += 'padding-bottom:8px;border-bottom:1px solid #dfe3e7;';
+ink.title.h2.content = 'font-weight:700;color:#252a30;';
+ink.title.h3.base += 'padding-left:10px;border-left:2px solid #737b86;';
+ink.link = 'color:#2f6693;text-decoration:none;border-bottom:1px solid #b7ccdc;';
+
+const bamboo = createEditorialTheme('bamboo', '青竹', '#207c67', '#f1f8f5');
+bamboo.title.h1.base += 'padding-bottom:12px;border-bottom:2px solid #c7dfd5;';
+bamboo.title.h1.content = 'font-weight:700;color:#203b33;';
+bamboo.title.h2.base += 'display:inline-block;padding-bottom:6px;border-bottom:2px solid #318970;';
+bamboo.title.h3.base += 'padding-left:10px;border-left:2px solid #8bbbaa;';
+bamboo.title.h3.content = 'font-weight:650;color:#207c67;';
+
+const sky = createEditorialTheme('sky', '晴蓝', '#2a66b3', '#f2f6fd');
+sky.title.h1.base += 'text-align:center;padding-bottom:14px;border-bottom:2px solid #bed3f0;';
+sky.title.h1.content = 'font-weight:700;color:#263b54;';
+sky.title.h2.base += 'padding:7px 11px;background:#edf3fc;border-radius:3px;';
+sky.title.h2.content = 'font-weight:700;color:#28599c;';
+sky.title.h3.base += 'padding-bottom:7px;border-bottom:1px solid #bfd3ed;';
+sky.title.h3.content = 'font-weight:650;color:#2a66b3;';
+
+const cinnabar = createEditorialTheme('cinnabar', '朱砂', '#b84651', '#fcf4f4');
+cinnabar.title.h1.base += `font-family:${serifFont};text-align:center;font-size:28px;padding-bottom:16px;border-bottom:1px solid #b84651;`;
+cinnabar.title.h2.base += `font-family:${serifFont};text-align:center;padding:8px 0;border-top:1px solid #eedbdd;border-bottom:1px solid #eedbdd;`;
+cinnabar.title.h2.content = 'font-weight:700;color:#b84651;';
+cinnabar.title.h3.base += 'padding-bottom:7px;border-bottom:1px solid #eadcdd;';
+cinnabar.title.h3.content = 'font-weight:650;color:#923640;';
+
+export const builtinStructuredThemes: StructuredTheme[] = [...coreThemes, ink, bamboo, sky, cinnabar];

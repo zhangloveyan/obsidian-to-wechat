@@ -10,10 +10,10 @@ test('parallel settings mutations are serialized, including account additions', 
     const saves = [];
     const settings = new SettingsManager({ loadData:async () => null, saveData:async value => { saves.push(structuredClone(value)); } });
     await settings.loadSettings();
-    await Promise.all([settings.addAccount(account('a')),settings.addAccount(account('b')),settings.updateSettings({activeThemeId:'orange'})]);
+    await Promise.all([settings.addAccount(account('a')),settings.addAccount(account('b')),settings.updateSettings({activeThemeId:'bamboo'})]);
     const value = settings.getSettings();
     assert.deepEqual(value.wechatAccounts.map(a=>a.id), ['a','b']);
-    assert.equal(value.activeThemeId, 'orange');
+    assert.equal(value.activeThemeId, 'bamboo');
     assert.deepEqual(saves.at(-1), value);
     value.wechatAccounts[0].appSecret = 'mutated';
     assert.equal(settings.getAccount('a').appSecret, 'secret-a');
@@ -23,7 +23,7 @@ test('failed saves do not change settings; subsequent updates can succeed', asyn
     let fail = true;
     const settings = new SettingsManager({loadData:async()=>null,saveData:async()=>{if(fail)throw new Error('disk');}});
     await settings.loadSettings();
-    await assert.rejects(settings.updateSettings({activeThemeId:'orange'}),/disk/);
+    await assert.rejects(settings.updateSettings({activeThemeId:'bamboo'}),/disk/);
     assert.equal(settings.getSettings().activeThemeId,'default');
     fail = false;
     await settings.updateSettings({activeThemeId:'minimal'});
@@ -51,4 +51,23 @@ test('themes returned for editing cannot mutate presets or persisted settings', 
     assert.match(themes.getActiveThemeCSS(),/color:red/);
     custom.paragraph='color:blue;';
     assert.doesNotMatch(themes.getActiveThemeCSS(),/color:blue/);
+});
+
+test('theme catalog preserves custom copies, excludes stored presets and falls back for a missing selection', async () => {
+    const settings = new SettingsManager({loadData:async()=>null,saveData:async()=>{}});
+    await settings.loadSettings();
+    const themes = new ThemeManager(settings);
+    assert.deepEqual(themes.getAllThemes().map(theme => [theme.id, theme.name]), [
+        ['default','默认'], ['wechat-classic','经典'], ['minimal','极简'],
+        ['ink','墨白'], ['bamboo','青竹'], ['sky','晴蓝'], ['cinnabar','朱砂'],
+    ]);
+    const savedPreset = themes.getTheme('default'); savedPreset.id = 'retired-preset';
+    const custom = structuredClone(savedPreset); custom.id = 'custom-copy'; custom.isPreset = false;
+    await settings.updateSettings({structuredThemes:[savedPreset,custom],activeThemeId:savedPreset.id});
+    assert.equal(themes.getAllThemes().length,8);
+    assert.equal(themes.getTheme(savedPreset.id),undefined);
+    assert.equal(themes.getActiveTheme().id,'default');
+    assert.equal(themes.getTheme(custom.id).isPreset,false);
+    await settings.updateSettings({activeThemeId:'cinnabar'});
+    assert.equal(themes.getActiveTheme().name,'朱砂');
 });

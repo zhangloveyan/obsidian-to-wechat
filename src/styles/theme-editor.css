@@ -302,7 +302,7 @@
 }
 
 .otw-theme-editor-modal .otw-theme-editor-preview-area > .setting-item { margin-bottom: 14px; }
-.otw-theme-editor-modal .otw-theme-editor-preview-content { max-width: 640px; margin: 0 auto; padding: 22px; background: #fcfcfc; border: 1px solid var(--background-modifier-border); border-radius: 2px; box-shadow: none; }
+.otw-theme-editor-modal .otw-theme-editor-preview-content { max-width: 640px; margin: 0 auto; padding: 22px; background: #fff; border: 1px solid var(--background-modifier-border); border-radius: 2px; box-shadow: none; }
 
 @media (max-width: 960px) {
     .otw-theme-editor-modal .otw-theme-editor-sidebar { flex-basis: 144px; }

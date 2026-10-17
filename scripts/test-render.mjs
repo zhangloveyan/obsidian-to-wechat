@@ -59,6 +59,7 @@ try {
             });
             return {
                 sameHtml: article.html === exported,
+                articleBackground: article.element.style.backgroundColor,
                 preview: inspect(preview.shadowRoot), export: inspect(doc),
                 firstMargin: preview.shadowRoot.querySelector('.otw-content-section').firstElementChild.style.marginTop,
                 styles: preview.shadowRoot.querySelectorAll('style').length,
@@ -74,6 +75,7 @@ try {
             };
         }, id);
         assert.equal(result.sameHtml, true, id + ': same HTML');
+        assert.equal(result.articleBackground, '', id + ': article must not carry a default background into publishing');
         assert.deepEqual(result.preview, result.export, id + ': same computed styles');
         assert.equal(result.firstMargin, '0px');
         assert.equal(result.styles, 0);
@@ -319,9 +321,10 @@ try {
         const themeStyle = getComputedStyle(theme), tabStyle = getComputedStyle(tab);
         return { height:themeStyle.height, border:themeStyle.borderTopWidth, shadow:themeStyle.boxShadow, align:themeStyle.textAlign,
             tabBorder:tabStyle.borderLeftWidth, tabShadow:tabStyle.boxShadow, kind:document.querySelector('.otw-theme-editor-kind').textContent,
-            iconCount:document.querySelectorAll('.otw-theme-editor-icon-btn svg').length };
+            iconCount:document.querySelectorAll('.otw-theme-editor-icon-btn svg').length,
+            paperBackground:getComputedStyle(document.querySelector('.otw-theme-editor-preview-content')).backgroundColor };
     });
-    assert.deepEqual(presetAppearance, { height:'34px', border:'0px', shadow:'none', align:'left', tabBorder:'0px', tabShadow:'none', kind:'内置', iconCount:3 });
+    assert.deepEqual(presetAppearance, { height:'34px', border:'0px', shadow:'none', align:'left', tabBorder:'0px', tabShadow:'none', kind:'内置', iconCount:3, paperBackground:'rgb(255, 255, 255)' });
     await page.getByRole('button', { name:'经典', exact:true }).click();
     await page.waitForFunction(() => document.querySelector('.otw-theme-editor-preview-content > div')?.shadowRoot?.querySelector('h2')?.style.borderLeftWidth === '4px');
     await page.screenshot({ path:'output/playwright/theme-editor-preset.png' });

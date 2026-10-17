@@ -331,7 +331,7 @@
   margin: 10px;
   overflow-y: auto;
   overflow-x: hidden;
-  background: #fcfcfc;
+  background: #fff;
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
   border: 1px solid rgba(82, 144, 220, 0.08);
@@ -999,7 +999,7 @@
   max-width: 640px;
   margin: 0 auto;
   padding: 22px;
-  background: #fcfcfc;
+  background: #fff;
   border: 1px solid var(--background-modifier-border);
   border-radius: 2px;
   box-shadow: none;

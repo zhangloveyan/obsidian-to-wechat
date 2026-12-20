@@ -3,6 +3,7 @@ import DOMPurify from 'dompurify';
 
 const markdown = new MarkdownIt({ html: true, breaks: true });
 Object.defineProperty(Document.prototype, 'win', { get() { return this.defaultView || window; } });
+Node.prototype.instanceOf = function (type) { return this instanceof type; };
 window.createEl = tag => document.createElement(tag);
 window.createDiv = () => document.createElement('div');
 window.createSpan = () => document.createElement('span');

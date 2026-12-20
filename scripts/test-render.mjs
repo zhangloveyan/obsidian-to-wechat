@@ -97,6 +97,44 @@ try {
         }
         console.log('PASS canonical preview/export: ' + id);
     }
+    const starts = await page.evaluate(async () => {
+        const preview = document.querySelector('#preview');
+        const doc = document.querySelector('iframe').contentDocument;
+        const host = doc.createElement('div');
+        host.style.display = 'flow-root'; // Measure from outside the article, including collapsed child margins.
+        doc.body.replaceChildren(host);
+        const image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWQAAAABJRU5ErkJggg==';
+        const cases = [
+            ['paragraph', '\n\nFirst line\nSecond line\n\nNext', 'p'],
+            ['heading', '<p><br></p>\n\n## Title', 'h2'],
+            ['image', '<!-- image-prompt: test -->\n![](' + image + ')', 'img'],
+            ['linked image', '<p><br><a href="#pic"><img src="' + image + '"></a></p>', 'img'],
+            ['list', '- First\n- Next', '.otw-list-item'],
+            ['nested text', '<section><div><p>&nbsp;<br></p><p>First</p></div></section>', 'p:last-child'],
+            ['blank prefix', '<br>\n\n<p><span>\u200b</span></p>\n\n<div style="display:none"></div>\n\nFirst', 'p:last-child'],
+            ['empty heading', '<h2><br></h2>\n\nFirst', 'p'],
+            ['rule', '<p></p>\n\n---\n\nNext', 'hr'],
+            ['quote', '> First\n>\n> Next', 'blockquote'],
+            ['code', '<p>&nbsp;</p>\n\n~~~js\nx()\n~~~', '.otw-code-block'],
+        ];
+        const failures = [];
+        for (const theme of RenderTest.builtinStructuredThemes) {
+            const themeCss = RenderTest.themeToCSS(theme);
+            for (const [name, markdown, selector] of cases) {
+                const article = await RenderTest.ArticleRenderer.render({ app:{}, markdown, themeCss });
+                RenderTest.ArticleRenderer.mount(preview, article);
+                host.replaceChildren(RenderTest.sanitizeHTMLToDom(article.html));
+                for (const [label, container, root] of [['preview', preview, preview.shadowRoot], ['export', host, host]]) {
+                    const first = root.querySelector(selector);
+                    const gap = first && first.getBoundingClientRect().top - container.getBoundingClientRect().top;
+                    if (gap !== 0) failures.push([theme.id, name, label, gap]);
+                }
+            }
+        }
+        return failures;
+    });
+    assert.deepEqual(starts, [], 'Unexpected gap before the first visible block');
+    console.log('PASS first visible content starts at zero in all themes, including nested images and lists');
     await mkdir('output/playwright', { recursive: true });
     const headingMarkdown = '# 把写作还给内容\n\n一级标题：文章的核心主题。\n\n## 先把结构搭起来\n\n二级标题：清晰划分章节内容。\n\n### 给段落留一点空间\n\n三级标题：在章节中继续展开细节。\n\n> 好的排版，让读者注意到内容本身。\n\n```javascript\nconst article = {\n  title: "把写作还给内容",\n  ready: true,\n};\n```';
     for (const id of editorialIds) {
@@ -268,12 +306,22 @@ try {
         const pic = new RenderTest.TFile('notes/pic.png'); pic.extension = 'png';
         const dataUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWQAAAABJRU5ErkJggg==';
         const bytes = Uint8Array.from(atob(dataUrl.split(',')[1]), c => c.charCodeAt(0)).buffer;
-        const markdown = '# Title\n\nFirst line\nSecond line\n\n> First quote paragraph\n>\n> Second quote paragraph\n\n```bash\nnpm install\nnpm run check\n```\n\n![](pic.png)\n\n<a class="internal-link"><img src="pic.png"></a>\n\n<span class="internal-embed image-embed" src="pic.png"></span>';
+        const markdown = '<p><br></p>\n\n![](pic.png)\n\n# Title\n\nFirst line\nSecond line\n\n<p><br></p>\n\n> First quote paragraph\n>\n> Second quote paragraph\n\n```bash\nnpm install\nnpm run check\n```\n\n<a class="internal-link"><img src="pic.png"></a>\n\n<span class="internal-embed image-embed" src="pic.png"></span>';
         const app = { workspace: { getActiveViewOfType: () => null, getLeavesOfType: () => [] },
             metadataCache: { getFirstLinkpathDest: () => pic }, vault: { read: async () => markdown, getResourcePath: () => 'app://vault/notes/pic.png',
                 getAbstractFileByPath: path => path === pic.path ? pic : file, readBinary: async () => bytes } };
-        const themeCss = RenderTest.themeToCSS(RenderTest.builtinStructuredThemes[0]);
+        const themeCss = RenderTest.themeToCSS(RenderTest.builtinStructuredThemes.find(theme => theme.id === 'ink'));
         const article = await RenderTest.ArticleRenderer.render({ app, markdown, sourcePath:file.path, themeCss });
+        const root = article.element;
+        const spacing = {
+            firstImage: root.firstElementChild.querySelector('img')?.style.marginTop,
+            nextImage: root.querySelectorAll('img')[1].style.marginTop,
+            heading: root.querySelector('h1').style.marginTop,
+            paragraph: root.querySelector('h1 + p').style.marginTop,
+            lineHeight: root.querySelector('h1 + p').style.lineHeight,
+            breaks: root.querySelectorAll(':scope > p > br').length,
+            quotePadding: root.querySelector('blockquote').style.paddingTop,
+        };
         const copied = [];
         window.ClipboardItem = class { constructor(data) { this.data = data; } };
         Object.defineProperty(navigator, 'clipboard', { value:{ write: async items => { copied.push(...items); } }, configurable:true });
@@ -303,9 +351,10 @@ try {
         let stopped = false;
         try { await job; } catch { stopped = true; }
         app.vault.read = originalRead;
-        return { canonical:layout(article.html), copied:layout(copiedHtml), published:layout(draft.html), uploadCount, wrongCover, duplicate, stopped,
+        return { spacing, canonical:layout(article.html), copied:layout(copiedHtml), published:layout(draft.html), uploadCount, wrongCover, duplicate, stopped,
             imageCount:article.element.querySelectorAll('img').length, copiedLocal:copiedHtml.includes('data:image/png'), publishedLocal:draft.html.includes('app://'), plain:await copied[0].data['text/plain'].text(), markdown };
     });
+    assert.deepEqual(outputs.spacing, { firstImage:'0px', nextImage:'20px', heading:'32px', paragraph:'14px', lineHeight:'1.85', breaks:2, quotePadding:'12px' });
     assert.equal(outputs.canonical, outputs.copied);
     assert.equal(outputs.canonical, outputs.published);
     assert.equal(outputs.uploadCount, 1);

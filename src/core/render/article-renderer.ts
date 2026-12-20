@@ -2,6 +2,7 @@ import { Component } from 'obsidian';
 import { inlineContent } from 'juice';
 import { renderMarkdown } from './markdown-html-renderer';
 import { parseHtml } from '../transform/dom';
+import { normalizeArticleStart } from '../transform/html-cleaner';
 import baseCSS from './article.css';
 import type { ArticleRenderRequest, ArticleRenderToElementRequest, RenderedArticle } from './render-types';
 
@@ -27,7 +28,7 @@ export class ArticleRenderer {
             const parsed = parseHtml(html, doc);
             const element = parsed.querySelector<HTMLElement>('.otw-content-section');
             if (!element) throw new Error('文章渲染结果为空。');
-            element.querySelector<HTMLElement>(':scope > *')?.setCssStyles({ marginTop: '0' });
+            normalizeArticleStart(element);
             return { element, html: element.outerHTML, markdown, sourcePath };
         } finally {
             component.unload();
